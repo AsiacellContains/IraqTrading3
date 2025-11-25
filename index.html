@@ -132,6 +132,12 @@
             opacity: 0.8;
         }
 
+        .balance-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
         .actions {
             display: flex;
             gap: 15px;
@@ -536,6 +542,12 @@
             font-weight: bold;
         }
 
+        .trading-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
         .payment-methods {
             display: flex;
             gap: 15px;
@@ -637,6 +649,27 @@
             animation: pulse 2s infinite;
         }
 
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.5);
+            color: #d4edda;
+        }
+
         footer {
             text-align: center;
             padding: 30px 0;
@@ -696,8 +729,12 @@
         <div class="main-content" id="mainContent">
             <div class="balance-card">
                 <h2><i class="fas fa-wallet"></i> رصيد الحساب</h2>
-                <div class="balance-amount">10 <span class="balance-currency">دينار عراقي</span></div>
-                <div class="balance-amount">8 <span class="balance-currency">دولار أمريكي</span></div>
+                <div class="balance-amount" id="balanceIQD">10 <span class="balance-currency">دينار عراقي</span></div>
+                <div class="balance-amount" id="balanceUSD">8 <span class="balance-currency">دولار أمريكي</span></div>
+                <div class="balance-info" id="balanceInfo">
+                    <i class="fas fa-info-circle"></i>
+                    الرصيد يتصاعد تلقائياً: +1 دينار كل ساعة و +0.5 دولار كل ساعة
+                </div>
                 
                 <div class="actions">
                     <button class="btn btn-primary" id="addFundsBtn">
@@ -730,7 +767,11 @@
                 <div class="trading-profit">الأرباح خلال 24 ساعة</div>
             </div>
             <div class="trading-timer" id="tradingTimer">24:00:00</div>
-            <button class="btn btn-primary" style="margin-top: 20px;">
+            <div class="trading-info" id="tradingInfo">
+                <i class="fas fa-info-circle"></i>
+                عند انتهاء الوقت، ستزداد أرباحك بمقدار 10 دينار عراقي
+            </div>
+            <button class="btn btn-primary" style="margin-top: 20px;" id="startTradingBtn">
                 <i class="fas fa-play"></i> بدء التداول
             </button>
         </div>
@@ -849,6 +890,7 @@
         const usersList = document.getElementById('usersList');
         const tradingTimer = document.getElementById('tradingTimer');
         const tradingAmount = document.getElementById('tradingAmount');
+        const startTradingBtn = document.getElementById('startTradingBtn');
         const zainCashMethod = document.getElementById('zainCashMethod');
         const asiaCellMethod = document.getElementById('asiaCellMethod');
         const zainCashForm = document.getElementById('zainCashForm');
@@ -857,6 +899,9 @@
         const withdrawSuccess = document.getElementById('withdrawSuccess');
         const transactionList = document.getElementById('transactionList');
         const noTransactions = document.querySelector('.no-transactions');
+        const balanceIQD = document.getElementById('balanceIQD');
+        const balanceUSD = document.getElementById('balanceUSD');
+        const balanceInfo = document.getElementById('balanceInfo');
 
         // أسماء عربية عراقية (رجال ونساء)
         const arabicNames = [
@@ -869,6 +914,104 @@
 
         // مبالغ سحب عشوائية
         const amounts = ["50,000", "75,000", "100,000", "150,000", "200,000", "250,000", "300,000"];
+
+        // تهيئة البيانات في localStorage إذا لم تكن موجودة
+        function initializeData() {
+            if (!localStorage.getItem('balanceIQD')) {
+                localStorage.setItem('balanceIQD', '10');
+                localStorage.setItem('balanceUSD', '8');
+                localStorage.setItem('lastUpdateTime', Date.now().toString());
+            }
+            
+            if (!localStorage.getItem('tradingActive')) {
+                localStorage.setItem('tradingActive', 'false');
+                localStorage.setItem('tradingAmount', '10');
+                localStorage.setItem('tradingStartTime', '');
+                localStorage.setItem('tradingCycle', '0');
+            }
+            
+            if (!localStorage.getItem('transactions')) {
+                localStorage.setItem('transactions', JSON.stringify([]));
+            }
+        }
+
+        // تحديث الرصيد بناءً على الوقت المنقضي
+        function updateBalance() {
+            const lastUpdateTime = parseInt(localStorage.getItem('lastUpdateTime'));
+            const currentTime = Date.now();
+            const hoursPassed = Math.floor((currentTime - lastUpdateTime) / (1000 * 60 * 60));
+            
+            if (hoursPassed > 0) {
+                let balanceIQDValue = parseFloat(localStorage.getItem('balanceIQD'));
+                let balanceUSDValue = parseFloat(localStorage.getItem('balanceUSD'));
+                
+                // زيادة الرصيد: 1 دينار عراقي و 0.5 دولار أمريكي كل ساعة
+                balanceIQDValue += hoursPassed * 1;
+                balanceUSDValue += hoursPassed * 0.5;
+                
+                localStorage.setItem('balanceIQD', balanceIQDValue.toString());
+                localStorage.setItem('balanceUSD', balanceUSDValue.toString());
+                localStorage.setItem('lastUpdateTime', currentTime.toString());
+                
+                // تحديث العرض
+                displayBalance();
+            }
+        }
+
+        // عرض الرصيد الحالي
+        function displayBalance() {
+            const balanceIQDValue = parseFloat(localStorage.getItem('balanceIQD'));
+            const balanceUSDValue = parseFloat(localStorage.getItem('balanceUSD'));
+            
+            balanceIQD.innerHTML = `${balanceIQDValue.toLocaleString()} <span class="balance-currency">دينار عراقي</span>`;
+            balanceUSD.innerHTML = `${balanceUSDValue.toLocaleString()} <span class="balance-currency">دولار أمريكي</span>`;
+        }
+
+        // تحديث التداول بناءً على الوقت المنقضي
+        function updateTrading() {
+            const tradingActive = localStorage.getItem('tradingActive') === 'true';
+            
+            if (tradingActive) {
+                const tradingStartTime = parseInt(localStorage.getItem('tradingStartTime'));
+                const currentTime = Date.now();
+                const timeElapsed = currentTime - tradingStartTime;
+                const timeRemaining = Math.max(0, 24 * 60 * 60 * 1000 - timeElapsed);
+                
+                if (timeRemaining <= 0) {
+                    // انتهى الوقت، زيادة الأرباح
+                    completeTradingCycle();
+                } else {
+                    // تحديث العداد
+                    updateTradingTimer(timeRemaining);
+                }
+            }
+        }
+
+        // تحديث عداد التداول
+        function updateTradingTimer(timeRemaining) {
+            const hours = Math.floor(timeRemaining / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            tradingTimer.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // إكمال دورة التداول وزيادة الأرباح
+        function completeTradingCycle() {
+            const tradingAmountValue = parseFloat(localStorage.getItem('tradingAmount'));
+            const newTradingAmount = tradingAmountValue + 10;
+            
+            localStorage.setItem('tradingAmount', newTradingAmount.toString());
+            localStorage.setItem('tradingStartTime', Date.now().toString());
+            
+            tradingAmount.textContent = `${newTradingAmount.toLocaleString()} دينار عراقي`;
+            
+            // عرض رسالة نجاح
+            showSuccessMessage(`تهانينا! لقد اكتملت دورة التداول وارتفعت أرباحك إلى ${newTradingAmount.toLocaleString()} دينار عراقي`);
+            
+            // تحديث العداد من جديد
+            updateTradingTimer(24 * 60 * 60 * 1000);
+        }
 
         // فتح نافذة إضافة الأموال
         addFundsBtn.addEventListener('click', () => {
@@ -918,6 +1061,9 @@
             mainContent.style.display = 'none';
             tradingSection.style.display = 'block';
             usersSection.style.display = 'none';
+            
+            // تحديث حالة التداول عند زيارة الصفحة
+            updateTradingDisplay();
         });
 
         usersLink.addEventListener('click', (e) => {
@@ -934,6 +1080,38 @@
             });
             activeLink.classList.add('active');
         }
+
+        // تحديث عرض التداول
+        function updateTradingDisplay() {
+            const tradingActive = localStorage.getItem('tradingActive') === 'true';
+            const tradingAmountValue = parseFloat(localStorage.getItem('tradingAmount'));
+            
+            tradingAmount.textContent = `${tradingAmountValue.toLocaleString()} دينار عراقي`;
+            
+            if (tradingActive) {
+                startTradingBtn.disabled = true;
+                startTradingBtn.innerHTML = '<i class="fas fa-sync-alt"></i> جاري التداول...';
+                updateTrading();
+            } else {
+                startTradingBtn.disabled = false;
+                startTradingBtn.innerHTML = '<i class="fas fa-play"></i> بدء التداول';
+                tradingTimer.textContent = '24:00:00';
+            }
+        }
+
+        // بدء التداول
+        startTradingBtn.addEventListener('click', () => {
+            localStorage.setItem('tradingActive', 'true');
+            localStorage.setItem('tradingStartTime', Date.now().toString());
+            
+            startTradingBtn.disabled = true;
+            startTradingBtn.innerHTML = '<i class="fas fa-sync-alt"></i> جاري التداول...';
+            
+            showSuccessMessage('لقد تم بدء التداول بنجاح!');
+            
+            // بدء العد التنازلي
+            updateTradingTimer(24 * 60 * 60 * 1000);
+        });
 
         // توليد قائمة المستخدمين
         function generateUsersList() {
@@ -963,57 +1141,6 @@
         // تحديث قائمة المستخدمين كل 30 ثانية
         generateUsersList();
         setInterval(generateUsersList, 30000);
-
-        // زيادة الأرباح في دائرة التداول
-        let currentAmount = 10;
-        let daysPassed = 0;
-        
-        function increaseTradingAmount() {
-            daysPassed++;
-            
-            if (daysPassed === 1) {
-                // بعد 24 ساعة الأولى
-                currentAmount = 15000;
-            } else if (daysPassed === 2) {
-                // بعد 48 ساعة (يومين)
-                currentAmount = 30000;
-            }
-            
-            tradingAmount.textContent = currentAmount.toLocaleString() + ' دينار عراقي';
-        }
-
-        // عد تنازلي للتداول
-        function startTradingTimer() {
-            let hours = 24;
-            let minutes = 0;
-            let seconds = 0;
-            
-            const timerInterval = setInterval(() => {
-                seconds--;
-                
-                if (seconds < 0) {
-                    seconds = 59;
-                    minutes--;
-                    
-                    if (minutes < 0) {
-                        minutes = 59;
-                        hours--;
-                        
-                        if (hours < 0) {
-                            hours = 24;
-                            minutes = 0;
-                            seconds = 0;
-                            increaseTradingAmount();
-                        }
-                    }
-                }
-                
-                const formattedTime = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-                tradingTimer.textContent = formattedTime;
-            }, 1000);
-        }
-
-        startTradingTimer();
 
         // تبديل طرق السحب
         zainCashMethod.addEventListener('click', () => {
@@ -1152,6 +1279,25 @@
             zainCashMethod.classList.add('active');
             asiaCellMethod.classList.remove('active');
         }
+
+        // تهيئة التطبيق عند التحميل
+        window.addEventListener('load', () => {
+            initializeData();
+            updateBalance();
+            displayBalance();
+            updateTradingDisplay();
+            
+            // تحديث الرصيد كل دقيقة للتأكد من الدقة
+            setInterval(() => {
+                updateBalance();
+                displayBalance();
+            }, 60000);
+            
+            // تحديث التداول كل ثانية
+            setInterval(() => {
+                updateTrading();
+            }, 1000);
+        });
     </script>
 </body>
 </html>
