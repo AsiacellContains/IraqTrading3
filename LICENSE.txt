@@ -1,6 +1,6 @@
 The MIT License (MIT)
 
-Copyright (c) 2025 كيان علي (https://codepen.io/nresmxbz-the-encoder/pen/gbroQBE)
+Copyright (c) 2025 كيان علي (https://codepen.io/nresmxbz-the-encoder/pen/RNaQeoa)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
