@@ -41,160 +41,6 @@
             flex: 1;
         }
 
-        /* تصميم صفحة تسجيل الدخول */
-        .login-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 80vh;
-        }
-
-        .login-card {
-            background: linear-gradient(135deg, var(--primary) 0%, #3a6bc7 100%);
-            border-radius: 20px;
-            padding: 40px;
-            width: 100%;
-            max-width: 500px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
-            text-align: center;
-        }
-
-        .login-card h1 {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, var(--accent), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .login-card p {
-            margin-bottom: 30px;
-            opacity: 0.8;
-        }
-
-        .login-icon {
-            font-size: 4rem;
-            color: var(--accent);
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-            text-align: right;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            background-color: rgba(255, 255, 255, 0.1);
-            color: var(--light);
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
-        }
-
-        .captcha-container {
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .captcha-text {
-            font-size: 1.5rem;
-            letter-spacing: 5px;
-            margin-bottom: 15px;
-            background: linear-gradient(to right, var(--accent), var(--secondary));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: bold;
-        }
-
-        .captcha-input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-            text-align: center;
-            font-size: 1.2rem;
-            letter-spacing: 3px;
-        }
-
-        .captcha-input:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-
-        .refresh-captcha {
-            background: none;
-            border: none;
-            color: var(--accent);
-            font-size: 1.2rem;
-            cursor: pointer;
-            margin-top: 10px;
-            transition: var(--transition);
-        }
-
-        .refresh-captcha:hover {
-            transform: rotate(180deg);
-        }
-
-        .btn {
-            padding: 15px 30px;
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            font-size: 1.1rem;
-        }
-
-        .btn-primary {
-            background-color: var(--secondary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #3d8b40;
-            transform: translateY(-3px);
-            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-primary:disabled {
-            background-color: #6c757d;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* تصميم المحتوى الرئيسي */
-        .main-app {
-            display: none;
-        }
-
         header {
             display: flex;
             justify-content: space-between;
@@ -221,35 +67,6 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-        }
-
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .user-avatar {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: white;
-            font-size: 1.2rem;
-        }
-
-        .user-details h3 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-        }
-
-        .user-details p {
-            font-size: 0.9rem;
-            opacity: 0.8;
         }
 
         nav ul {
@@ -327,6 +144,28 @@
             margin-top: 30px;
         }
 
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #3d8b40;
+            transform: translateY(-2px);
+        }
+
         .btn-secondary {
             background-color: var(--accent);
             color: var(--dark);
@@ -334,6 +173,16 @@
 
         .btn-secondary:hover {
             background-color: #e6ac00;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
             transform: translateY(-2px);
         }
 
@@ -461,59 +310,77 @@
             color: var(--accent);
         }
 
-        .payment-methods {
-            display: flex;
-            gap: 15px;
+        .form-group {
             margin-bottom: 20px;
-            flex-wrap: wrap;
         }
 
-        .payment-method {
-            flex: 1;
-            min-width: 120px;
-            padding: 15px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 10px;
-            text-align: center;
-            cursor: pointer;
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            font-size: 1rem;
             transition: var(--transition);
         }
 
-        .payment-method:hover {
+        .form-control:focus {
+            outline: none;
             border-color: var(--accent);
-            transform: translateY(-3px);
+            box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.2);
         }
 
-        .payment-method.active {
-            border-color: var(--accent);
-            background-color: rgba(255, 193, 7, 0.1);
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
         }
 
-        .payment-icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
+        .file-upload-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
         }
 
-        .withdraw-success {
-            text-align: center;
-            padding: 20px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, rgba(40, 167, 69, 0.2) 0%, rgba(23, 162, 184, 0.2) 100%);
-            border: 1px solid rgba(40, 167, 69, 0.5);
-            margin-bottom: 20px;
-            animation: successPulse 2s infinite;
+        .file-upload-btn:hover {
+            background-color: #1e3a6b;
         }
 
-        @keyframes successPulse {
-            0% { box-shadow: 0 0 10px rgba(40, 167, 69, 0.3); }
-            50% { box-shadow: 0 0 20px rgba(40, 167, 69, 0.6); }
-            100% { box-shadow: 0 0 10px rgba(40, 167, 69, 0.3); }
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
         }
 
-        .withdraw-success i {
-            font-size: 3rem;
-            color: var(--success);
-            margin-bottom: 15px;
+        .file-name {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+            margin-top: 10px;
         }
 
         .telegram-info {
@@ -580,6 +447,28 @@
             transform: translateY(-3px);
         }
 
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .user-info p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
         .trading-section {
             background-color: rgba(255, 255, 255, 0.05);
             border-radius: 15px;
@@ -620,6 +509,20 @@
             100% { box-shadow: 0 0 20px rgba(255, 193, 7, 0.5); }
         }
 
+        .trading-circle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            z-index: -1;
+            filter: blur(10px);
+            opacity: 0.7;
+        }
+
         .trading-amount {
             font-size: 2rem;
             font-weight: bold;
@@ -643,6 +546,59 @@
             margin-top: 15px;
             font-size: 0.9rem;
             opacity: 0.8;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .payment-method.active {
+            border-color: var(--accent);
+            background-color: rgba(255, 193, 7, 0.1);
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .withdraw-success {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.2) 0%, rgba(23, 162, 184, 0.2) 100%);
+            border: 1px solid rgba(40, 167, 69, 0.5);
+            margin-bottom: 20px;
+            animation: successPulse 2s infinite;
+        }
+
+        @keyframes successPulse {
+            0% { box-shadow: 0 0 10px rgba(40, 167, 69, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(40, 167, 69, 0.6); }
+            100% { box-shadow: 0 0 10px rgba(40, 167, 69, 0.3); }
+        }
+
+        .withdraw-success i {
+            font-size: 3rem;
+            color: var(--success);
+            margin-bottom: 15px;
         }
 
         .support-footer {
@@ -714,12 +670,6 @@
             color: #d4edda;
         }
 
-        .alert-danger {
-            background-color: rgba(220, 53, 69, 0.2);
-            border: 1px solid rgba(220, 53, 69, 0.5);
-            color: #f8d7da;
-        }
-
         footer {
             text-align: center;
             padding: 30px 0;
@@ -757,71 +707,24 @@
             .payment-methods {
                 flex-direction: column;
             }
-            
-            .login-card {
-                padding: 30px 20px;
-            }
         }
     </style>
 </head>
 <body>
-    <!-- صفحة تسجيل الدخول -->
-    <div class="container" id="loginContainer">
-        <div class="login-container">
-            <div class="login-card">
-                <i class="fab fa-telegram login-icon"></i>
-                <h1>التداول في الذكاء الاصطناعي</h1>
-                <p>تسجيل الدخول باستخدام حساب Telegram</p>
-                
-                <div class="form-group">
-                    <label for="telegramUsername">اسم المستخدم في Telegram</label>
-                    <input type="text" id="telegramUsername" class="form-control" placeholder="أدخل اسم المستخدم الخاص بك في Telegram">
-                </div>
-                
-                <div class="form-group">
-                    <label for="fullName">الاسم الثلاثي لحساب التمويل</label>
-                    <input type="text" id="fullName" class="form-control" placeholder="أدخل اسمك الثلاثي الكامل">
-                </div>
-                
-                <div class="captcha-container">
-                    <div class="captcha-text" id="captchaText">A1B2C3</div>
-                    <input type="text" id="captchaInput" class="captcha-input" placeholder="أدخل النص أعلاه" maxlength="6">
-                    <button class="refresh-captcha" id="refreshCaptcha">
-                        <i class="fas fa-sync-alt"></i> تحديث
-                    </button>
-                </div>
-                
-                <button class="btn btn-primary" id="loginBtn" disabled>
-                    <i class="fas fa-check"></i> تسجيل الدخول
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- التطبيق الرئيسي -->
-    <div class="container main-app" id="mainApp">
+    <div class="container">
         <header>
             <div class="logo">
                 <i class="fas fa-robot"></i>
                 <h1>التداول في الذكاء الاصطناعي</h1>
             </div>
-            <div class="user-info">
-                <div class="user-avatar" id="userAvatar">U</div>
-                <div class="user-details">
-                    <h3 id="userFullName">اسم المستخدم</h3>
-                    <p id="userTelegram">@telegram</p>
-                </div>
-            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" id="homeLink">الرئيسية</a></li>
+                    <li><a href="#" id="tradingLink">التداول الآن</a></li>
+                    <li><a href="#" id="usersLink">المستخدمين</a></li>
+                </ul>
+            </nav>
         </header>
-
-        <nav>
-            <ul>
-                <li><a href="#" class="active" id="homeLink">الرئيسية</a></li>
-                <li><a href="#" id="tradingLink">التداول الآن</a></li>
-                <li><a href="#" id="usersLink">المستخدمين</a></li>
-                <li><a href="#" id="logoutLink">تسجيل الخروج</a></li>
-            </ul>
-        </nav>
 
         <div class="main-content" id="mainContent">
             <div class="balance-card">
@@ -830,7 +733,7 @@
                 <div class="balance-amount" id="balanceUSD">8 <span class="balance-currency">دولار أمريكي</span></div>
                 <div class="balance-info" id="balanceInfo">
                     <i class="fas fa-info-circle"></i>
-                    الرصيد يتصاعد تلقائياً: +10 دينار و +8 دولار كل 24 ساعة
+                    الرصيد يتصاعد تلقائياً: +1 دينار كل ساعة و +0.5 دولار كل ساعة
                 </div>
                 
                 <div class="actions">
@@ -923,18 +826,6 @@
                         </div>
                         <div>آسيا سيل</div>
                     </div>
-                    <div class="payment-method" id="qiCardMethod">
-                        <div class="payment-icon">
-                            <i class="fas fa-credit-card"></i>
-                        </div>
-                        <div>Qi Card</div>
-                    </div>
-                    <div class="payment-method" id="binanceMethod">
-                        <div class="payment-icon">
-                            <i class="fab fa-bitcoin"></i>
-                        </div>
-                        <div>Binance</div>
-                    </div>
                 </div>
                 
                 <!-- نموذج زين كاش -->
@@ -945,7 +836,7 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="withdrawAmount">المبلغ المراد سحبه (دينار عراقي)</label>
+                        <label for="withdrawAmount">المبلغ المراد سحبه</label>
                         <input type="number" id="withdrawAmount" class="form-control" placeholder="أدخل المبلغ">
                     </div>
                 </div>
@@ -958,44 +849,8 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="asiaWithdrawAmount">المبلغ المراد سحبه (دينار عراقي)</label>
+                        <label for="asiaWithdrawAmount">المبلغ المراد سحبه</label>
                         <input type="number" id="asiaWithdrawAmount" class="form-control" placeholder="أدخل المبلغ">
-                    </div>
-                </div>
-                
-                <!-- نموذج Qi Card -->
-                <div id="qiCardForm" style="display: none;">
-                    <div class="form-group">
-                        <label for="qiCardNumber">رقم بطاقة Qi Card</label>
-                        <input type="text" id="qiCardNumber" class="form-control" placeholder="أدخل رقم البطاقة">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="qiCardName">اسم صاحب البطاقة</label>
-                        <input type="text" id="qiCardName" class="form-control" placeholder="أدخل اسم صاحب البطاقة">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="qiCardAmount">المبلغ المراد سحبه (دينار عراقي)</label>
-                        <input type="number" id="qiCardAmount" class="form-control" placeholder="أدخل المبلغ">
-                    </div>
-                </div>
-                
-                <!-- نموذج Binance -->
-                <div id="binanceForm" style="display: none;">
-                    <div class="form-group">
-                        <label for="binanceId">معرف Binance</label>
-                        <input type="text" id="binanceId" class="form-control" placeholder="أدخل معرف Binance">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="binanceName">اسم صاحب الحساب</label>
-                        <input type="text" id="binanceName" class="form-control" placeholder="أدخل اسم صاحب الحساب">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="binanceAmount">المبلغ المراد سحبه (دولار أمريكي)</label>
-                        <input type="number" id="binanceAmount" class="form-control" placeholder="أدخل المبلغ">
                     </div>
                 </div>
                 
@@ -1019,88 +874,112 @@
     </footer>
 
     <script>
-        // توليد CAPTCHA عشوائي
-        function generateCaptcha() {
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-            let captcha = '';
-            for (let i = 0; i < 6; i++) {
-                captcha += chars.charAt(Math.floor(Math.random() * chars.length));
-            }
-            return captcha;
-        }
+        // عناصر DOM
+        const addFundsBtn = document.getElementById('addFundsBtn');
+        const withdrawBtn = document.getElementById('withdrawBtn');
+        const addFundsModal = document.getElementById('addFundsModal');
+        const withdrawModal = document.getElementById('withdrawModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const closeAddModal = document.getElementById('closeAddModal');
+        const homeLink = document.getElementById('homeLink');
+        const tradingLink = document.getElementById('tradingLink');
+        const usersLink = document.getElementById('usersLink');
+        const mainContent = document.getElementById('mainContent');
+        const tradingSection = document.getElementById('tradingSection');
+        const usersSection = document.getElementById('usersSection');
+        const usersList = document.getElementById('usersList');
+        const tradingTimer = document.getElementById('tradingTimer');
+        const tradingAmount = document.getElementById('tradingAmount');
+        const startTradingBtn = document.getElementById('startTradingBtn');
+        const zainCashMethod = document.getElementById('zainCashMethod');
+        const asiaCellMethod = document.getElementById('asiaCellMethod');
+        const zainCashForm = document.getElementById('zainCashForm');
+        const asiaCellForm = document.getElementById('asiaCellForm');
+        const confirmWithdraw = document.getElementById('confirmWithdraw');
+        const withdrawSuccess = document.getElementById('withdrawSuccess');
+        const transactionList = document.getElementById('transactionList');
+        const noTransactions = document.querySelector('.no-transactions');
+        const balanceIQD = document.getElementById('balanceIQD');
+        const balanceUSD = document.getElementById('balanceUSD');
+        const balanceInfo = document.getElementById('balanceInfo');
 
-        // التحقق من CAPTCHA
-        function validateCaptcha(input, correct) {
-            return input === correct;
-        }
+        // أسماء عربية عراقية (رجال ونساء)
+        const arabicNames = [
+            "أحمد العاني", "محمد الكاظمي", "علي البغدادي", "حسن الموصللي", "حسين الكربلائي",
+            "مصطفى البصري", "عبدالله السامرائي", "محمود النجفي", "إبراهيم الديوانية", "يوسف الكوتي",
+            "فاطمة العسكري", "زينب الحيدري", "سارة البغدادية", "مريم الكاظمية", "هدى النجفية",
+            "نور السعدون", "لمى الربيعي", "رنا العلي", "شيماء الحسين", "اسماء الجبوري",
+            "عمر السامرائي", "خالد البصري", "سعد الكربلائي", "ناصر الموصللي", "قصي الديوانية"
+        ];
+
+        // مبالغ سحب عشوائية
+        const amounts = ["50,000", "75,000", "100,000", "150,000", "200,000", "250,000", "300,000"];
 
         // تهيئة البيانات في localStorage إذا لم تكن موجودة
-        function initializeUserData(username, fullName) {
-            const userKey = `user_${username}`;
-            
-            if (!localStorage.getItem(userKey)) {
-                const userData = {
-                    telegramUsername: username,
-                    fullName: fullName,
-                    balanceIQD: 10,
-                    balanceUSD: 8,
-                    lastUpdateTime: Date.now(),
-                    transactions: [],
-                    tradingActive: false,
-                    tradingAmount: 10,
-                    tradingStartTime: '',
-                    tradingCycle: 0
-                };
-                
-                localStorage.setItem(userKey, JSON.stringify(userData));
-                localStorage.setItem('currentUser', username);
+        function initializeData() {
+            if (!localStorage.getItem('balanceIQD')) {
+                localStorage.setItem('balanceIQD', '10');
+                localStorage.setItem('balanceUSD', '8');
+                localStorage.setItem('lastUpdateTime', Date.now().toString());
             }
             
-            return userKey;
+            if (!localStorage.getItem('tradingActive')) {
+                localStorage.setItem('tradingActive', 'false');
+                localStorage.setItem('tradingAmount', '10');
+                localStorage.setItem('tradingStartTime', '');
+                localStorage.setItem('tradingCycle', '0');
+            }
+            
+            if (!localStorage.getItem('transactions')) {
+                localStorage.setItem('transactions', JSON.stringify([]));
+            }
         }
 
-        // تحديث الرصيد بناءً على الوقت المنقضي (كل 24 ساعة)
-        function updateBalance(userKey) {
-            const userData = JSON.parse(localStorage.getItem(userKey));
-            const lastUpdateTime = userData.lastUpdateTime;
+        // تحديث الرصيد بناءً على الوقت المنقضي
+        function updateBalance() {
+            const lastUpdateTime = parseInt(localStorage.getItem('lastUpdateTime'));
             const currentTime = Date.now();
-            const daysPassed = Math.floor((currentTime - lastUpdateTime) / (1000 * 60 * 60 * 24));
+            const hoursPassed = Math.floor((currentTime - lastUpdateTime) / (1000 * 60 * 60));
             
-            if (daysPassed > 0) {
-                // زيادة الرصيد: 10 دينار عراقي و 8 دولار أمريكي كل 24 ساعة
-                userData.balanceIQD += daysPassed * 10;
-                userData.balanceUSD += daysPassed * 8;
-                userData.lastUpdateTime = currentTime;
+            if (hoursPassed > 0) {
+                let balanceIQDValue = parseFloat(localStorage.getItem('balanceIQD'));
+                let balanceUSDValue = parseFloat(localStorage.getItem('balanceUSD'));
                 
-                localStorage.setItem(userKey, JSON.stringify(userData));
+                // زيادة الرصيد: 1 دينار عراقي و 0.5 دولار أمريكي كل ساعة
+                balanceIQDValue += hoursPassed * 1;
+                balanceUSDValue += hoursPassed * 0.5;
+                
+                localStorage.setItem('balanceIQD', balanceIQDValue.toString());
+                localStorage.setItem('balanceUSD', balanceUSDValue.toString());
+                localStorage.setItem('lastUpdateTime', currentTime.toString());
                 
                 // تحديث العرض
-                displayBalance(userData);
+                displayBalance();
             }
-            
-            return userData;
         }
 
         // عرض الرصيد الحالي
-        function displayBalance(userData) {
-            balanceIQD.innerHTML = `${userData.balanceIQD.toLocaleString()} <span class="balance-currency">دينار عراقي</span>`;
-            balanceUSD.innerHTML = `${userData.balanceUSD.toLocaleString()} <span class="balance-currency">دولار أمريكي</span>`;
+        function displayBalance() {
+            const balanceIQDValue = parseFloat(localStorage.getItem('balanceIQD'));
+            const balanceUSDValue = parseFloat(localStorage.getItem('balanceUSD'));
+            
+            balanceIQD.innerHTML = `${balanceIQDValue.toLocaleString()} <span class="balance-currency">دينار عراقي</span>`;
+            balanceUSD.innerHTML = `${balanceUSDValue.toLocaleString()} <span class="balance-currency">دولار أمريكي</span>`;
         }
 
         // تحديث التداول بناءً على الوقت المنقضي
-        function updateTrading(userKey) {
-            const userData = JSON.parse(localStorage.getItem(userKey));
-            const tradingActive = userData.tradingActive;
+        function updateTrading() {
+            const tradingActive = localStorage.getItem('tradingActive') === 'true';
             
             if (tradingActive) {
-                const tradingStartTime = userData.tradingStartTime;
+                const tradingStartTime = parseInt(localStorage.getItem('tradingStartTime'));
                 const currentTime = Date.now();
                 const timeElapsed = currentTime - tradingStartTime;
                 const timeRemaining = Math.max(0, 24 * 60 * 60 * 1000 - timeElapsed);
                 
                 if (timeRemaining <= 0) {
                     // انتهى الوقت، زيادة الأرباح
-                    completeTradingCycle(userKey, userData);
+                    completeTradingCycle();
                 } else {
                     // تحديث العداد
                     updateTradingTimer(timeRemaining);
@@ -1118,198 +997,53 @@
         }
 
         // إكمال دورة التداول وزيادة الأرباح
-        function completeTradingCycle(userKey, userData) {
-            userData.tradingAmount += 10;
-            userData.tradingStartTime = Date.now();
+        function completeTradingCycle() {
+            const tradingAmountValue = parseFloat(localStorage.getItem('tradingAmount'));
+            const newTradingAmount = tradingAmountValue + 10;
             
-            localStorage.setItem(userKey, JSON.stringify(userData));
+            localStorage.setItem('tradingAmount', newTradingAmount.toString());
+            localStorage.setItem('tradingStartTime', Date.now().toString());
             
-            tradingAmount.textContent = `${userData.tradingAmount.toLocaleString()} دينار عراقي`;
+            tradingAmount.textContent = `${newTradingAmount.toLocaleString()} دينار عراقي`;
             
             // عرض رسالة نجاح
-            showSuccessMessage(`تهانينا! لقد اكتملت دورة التداول وارتفعت أرباحك إلى ${userData.tradingAmount.toLocaleString()} دينار عراقي`);
+            showSuccessMessage(`تهانينا! لقد اكتملت دورة التداول وارتفعت أرباحك إلى ${newTradingAmount.toLocaleString()} دينار عراقي`);
             
             // تحديث العداد من جديد
             updateTradingTimer(24 * 60 * 60 * 1000);
         }
 
-        // عرض رسالة نجاح
-        function showSuccessMessage(message) {
-            const successAlert = document.createElement('div');
-            successAlert.className = 'alert alert-success';
-            successAlert.style.position = 'fixed';
-            successAlert.style.top = '20px';
-            successAlert.style.left = '50%';
-            successAlert.style.transform = 'translateX(-50%)';
-            successAlert.style.zIndex = '1001';
-            successAlert.style.width = '90%';
-            successAlert.style.maxWidth = '500px';
-            successAlert.style.padding = '15px';
-            successAlert.style.borderRadius = '10px';
-            successAlert.style.backgroundColor = 'rgba(40, 167, 69, 0.9)';
-            successAlert.style.color = 'white';
-            successAlert.style.display = 'flex';
-            successAlert.style.alignItems = 'center';
-            successAlert.style.gap = '10px';
-            successAlert.innerHTML = `
-                <i class="fas fa-check-circle"></i>
-                <div>${message}</div>
-            `;
-            
-            document.body.appendChild(successAlert);
-            
-            // إزالة الرسالة بعد 5 ثواني
-            setTimeout(() => {
-                successAlert.remove();
-            }, 5000);
-        }
+        // فتح نافذة إضافة الأموال
+        addFundsBtn.addEventListener('click', () => {
+            addFundsModal.style.display = 'flex';
+        });
 
-        // توليد قائمة المستخدمين
-        function generateUsersList() {
-            const arabicNames = [
-                "أحمد العاني", "محمد الكاظمي", "علي البغدادي", "حسن الموصللي", "حسين الكربلائي",
-                "مصطفى البصري", "عبدالله السامرائي", "محمود النجفي", "إبراهيم الديوانية", "يوسف الكوتي",
-                "فاطمة العسكري", "زينب الحيدري", "سارة البغدادية", "مريم الكاظمية", "هدى النجفية",
-                "نور السعدون", "لمى الربيعي", "رنا العلي", "شيماء الحسين", "اسماء الجبوري"
-            ];
-            
-            const amounts = ["50,000", "75,000", "100,000", "150,000", "200,000", "250,000", "300,000"];
-            
-            usersList.innerHTML = '';
-            
-            // اختيار 8 أسماء عشوائية
-            const shuffledNames = [...arabicNames].sort(() => 0.5 - Math.random()).slice(0, 8);
-            
-            shuffledNames.forEach(name => {
-                const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
-                
-                const userCard = document.createElement('div');
-                userCard.className = 'user-card';
-                
-                userCard.innerHTML = `
-                    <div class="user-avatar">${name.split(' ')[0].charAt(0)}</div>
-                    <div class="user-info">
-                        <h3>${name}</h3>
-                        <p>سحب ${randomAmount} دينار</p>
-                    </div>
-                `;
-                
-                usersList.appendChild(userCard);
+        // فتح نافذة سحب الأموال
+        withdrawBtn.addEventListener('click', () => {
+            withdrawModal.style.display = 'flex';
+            resetWithdrawForm();
+        });
+
+        // إغلاق النوافذ
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                addFundsModal.style.display = 'none';
+                withdrawModal.style.display = 'none';
             });
-        }
-
-        // DOM Elements
-        const loginContainer = document.getElementById('loginContainer');
-        const mainApp = document.getElementById('mainApp');
-        const telegramUsername = document.getElementById('telegramUsername');
-        const fullName = document.getElementById('fullName');
-        const captchaText = document.getElementById('captchaText');
-        const captchaInput = document.getElementById('captchaInput');
-        const refreshCaptcha = document.getElementById('refreshCaptcha');
-        const loginBtn = document.getElementById('loginBtn');
-        const userAvatar = document.getElementById('userAvatar');
-        const userFullName = document.getElementById('userFullName');
-        const userTelegram = document.getElementById('userTelegram');
-        const balanceIQD = document.getElementById('balanceIQD');
-        const balanceUSD = document.getElementById('balanceUSD');
-        const transactionList = document.getElementById('transactionList');
-        const noTransactions = document.querySelector('.no-transactions');
-        const homeLink = document.getElementById('homeLink');
-        const tradingLink = document.getElementById('tradingLink');
-        const usersLink = document.getElementById('usersLink');
-        const logoutLink = document.getElementById('logoutLink');
-        const mainContent = document.getElementById('mainContent');
-        const tradingSection = document.getElementById('tradingSection');
-        const usersSection = document.getElementById('usersSection');
-        const tradingTimer = document.getElementById('tradingTimer');
-        const tradingAmount = document.getElementById('tradingAmount');
-        const startTradingBtn = document.getElementById('startTradingBtn');
-        const addFundsBtn = document.getElementById('addFundsBtn');
-        const withdrawBtn = document.getElementById('withdrawBtn');
-        const addFundsModal = document.getElementById('addFundsModal');
-        const withdrawModal = document.getElementById('withdrawModal');
-        const closeModalButtons = document.querySelectorAll('.close-modal');
-        const closeAddModal = document.getElementById('closeAddModal');
-        const zainCashMethod = document.getElementById('zainCashMethod');
-        const asiaCellMethod = document.getElementById('asiaCellMethod');
-        const qiCardMethod = document.getElementById('qiCardMethod');
-        const binanceMethod = document.getElementById('binanceMethod');
-        const zainCashForm = document.getElementById('zainCashForm');
-        const asiaCellForm = document.getElementById('asiaCellForm');
-        const qiCardForm = document.getElementById('qiCardForm');
-        const binanceForm = document.getElementById('binanceForm');
-        const confirmWithdraw = document.getElementById('confirmWithdraw');
-        const withdrawSuccess = document.getElementById('withdrawSuccess');
-
-        // تهيئة CAPTCHA
-        let currentCaptcha = generateCaptcha();
-        captchaText.textContent = currentCaptcha;
-
-        // تحديث CAPTCHA
-        refreshCaptcha.addEventListener('click', () => {
-            currentCaptcha = generateCaptcha();
-            captchaText.textContent = currentCaptcha;
-            captchaInput.value = '';
-            loginBtn.disabled = true;
         });
 
-        // التحقق من صحة CAPTCHA
-        captchaInput.addEventListener('input', () => {
-            const isValid = validateCaptcha(captchaInput.value.toUpperCase(), currentCaptcha);
-            loginBtn.disabled = !isValid || !telegramUsername.value || !fullName.value;
+        closeAddModal.addEventListener('click', () => {
+            addFundsModal.style.display = 'none';
         });
 
-        // التحقق من إدخال البيانات
-        telegramUsername.addEventListener('input', checkLoginForm);
-        fullName.addEventListener('input', checkLoginForm);
-
-        function checkLoginForm() {
-            const isValidCaptcha = validateCaptcha(captchaInput.value.toUpperCase(), currentCaptcha);
-            loginBtn.disabled = !isValidCaptcha || !telegramUsername.value || !fullName.value;
-        }
-
-        // تسجيل الدخول
-        loginBtn.addEventListener('click', () => {
-            const username = telegramUsername.value.trim();
-            const name = fullName.value.trim();
-            
-            if (username && name) {
-                const userKey = initializeUserData(username, name);
-                const userData = updateBalance(userKey);
-                
-                // تحديث واجهة المستخدم
-                userAvatar.textContent = name.charAt(0);
-                userFullName.textContent = name;
-                userTelegram.textContent = `@${username}`;
-                
-                displayBalance(userData);
-                
-                // إظهار التطبيق وإخفاء صفحة تسجيل الدخول
-                loginContainer.style.display = 'none';
-                mainApp.style.display = 'block';
-                
-                // تحديث قائمة المستخدمين
-                generateUsersList();
-                
-                // عرض رسالة ترحيب
-                showSuccessMessage(`مرحباً بك ${name}! تم تسجيل الدخول بنجاح.`);
+        // إغلاق النوافذ عند النقر خارجها
+        window.addEventListener('click', (e) => {
+            if (e.target === addFundsModal) {
+                addFundsModal.style.display = 'none';
             }
-        });
-
-        // تسجيل الخروج
-        logoutLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            localStorage.removeItem('currentUser');
-            loginContainer.style.display = 'block';
-            mainApp.style.display = 'none';
-            
-            // إعادة تعيين النموذج
-            telegramUsername.value = '';
-            fullName.value = '';
-            captchaInput.value = '';
-            currentCaptcha = generateCaptcha();
-            captchaText.textContent = currentCaptcha;
-            loginBtn.disabled = true;
+            if (e.target === withdrawModal) {
+                withdrawModal.style.display = 'none';
+            }
         });
 
         // التنقل بين الأقسام
@@ -1349,135 +1083,94 @@
 
         // تحديث عرض التداول
         function updateTradingDisplay() {
-            const currentUser = localStorage.getItem('currentUser');
-            if (currentUser) {
-                const userData = JSON.parse(localStorage.getItem(`user_${currentUser}`));
-                const tradingActive = userData.tradingActive;
-                
-                tradingAmount.textContent = `${userData.tradingAmount.toLocaleString()} دينار عراقي`;
-                
-                if (tradingActive) {
-                    startTradingBtn.disabled = true;
-                    startTradingBtn.innerHTML = '<i class="fas fa-sync-alt"></i> جاري التداول...';
-                    updateTrading(`user_${currentUser}`);
-                } else {
-                    startTradingBtn.disabled = false;
-                    startTradingBtn.innerHTML = '<i class="fas fa-play"></i> بدء التداول';
-                    tradingTimer.textContent = '24:00:00';
-                }
+            const tradingActive = localStorage.getItem('tradingActive') === 'true';
+            const tradingAmountValue = parseFloat(localStorage.getItem('tradingAmount'));
+            
+            tradingAmount.textContent = `${tradingAmountValue.toLocaleString()} دينار عراقي`;
+            
+            if (tradingActive) {
+                startTradingBtn.disabled = true;
+                startTradingBtn.innerHTML = '<i class="fas fa-sync-alt"></i> جاري التداول...';
+                updateTrading();
+            } else {
+                startTradingBtn.disabled = false;
+                startTradingBtn.innerHTML = '<i class="fas fa-play"></i> بدء التداول';
+                tradingTimer.textContent = '24:00:00';
             }
         }
 
         // بدء التداول
         startTradingBtn.addEventListener('click', () => {
-            const currentUser = localStorage.getItem('currentUser');
-            if (currentUser) {
-                const userKey = `user_${currentUser}`;
-                const userData = JSON.parse(localStorage.getItem(userKey));
-                
-                userData.tradingActive = true;
-                userData.tradingStartTime = Date.now();
-                localStorage.setItem(userKey, JSON.stringify(userData));
-                
-                startTradingBtn.disabled = true;
-                startTradingBtn.innerHTML = '<i class="fas fa-sync-alt"></i> جاري التداول...';
-                
-                showSuccessMessage('لقد تم بدء التداول بنجاح!');
-                
-                // بدء العد التنازلي
-                updateTradingTimer(24 * 60 * 60 * 1000);
-            }
+            localStorage.setItem('tradingActive', 'true');
+            localStorage.setItem('tradingStartTime', Date.now().toString());
+            
+            startTradingBtn.disabled = true;
+            startTradingBtn.innerHTML = '<i class="fas fa-sync-alt"></i> جاري التداول...';
+            
+            showSuccessMessage('لقد تم بدء التداول بنجاح!');
+            
+            // بدء العد التنازلي
+            updateTradingTimer(24 * 60 * 60 * 1000);
         });
 
-        // فتح نافذة إضافة الأموال
-        addFundsBtn.addEventListener('click', () => {
-            addFundsModal.style.display = 'flex';
-        });
-
-        // فتح نافذة سحب الأموال
-        withdrawBtn.addEventListener('click', () => {
-            withdrawModal.style.display = 'flex';
-            resetWithdrawForm();
-        });
-
-        // إغلاق النوافذ
-        closeModalButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                addFundsModal.style.display = 'none';
-                withdrawModal.style.display = 'none';
+        // توليد قائمة المستخدمين
+        function generateUsersList() {
+            usersList.innerHTML = '';
+            
+            // اختيار 8 أسماء عشوائية
+            const shuffledNames = [...arabicNames].sort(() => 0.5 - Math.random()).slice(0, 8);
+            
+            shuffledNames.forEach(name => {
+                const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+                
+                const userCard = document.createElement('div');
+                userCard.className = 'user-card';
+                
+                userCard.innerHTML = `
+                    <div class="user-avatar">${name.split(' ')[0].charAt(0)}</div>
+                    <div class="user-info">
+                        <h3>${name}</h3>
+                        <p>سحب ${randomAmount} دينار</p>
+                    </div>
+                `;
+                
+                usersList.appendChild(userCard);
             });
-        });
-
-        closeAddModal.addEventListener('click', () => {
-            addFundsModal.style.display = 'none';
-        });
-
-        // إغلاق النوافذ عند النقر خارجها
-        window.addEventListener('click', (e) => {
-            if (e.target === addFundsModal) {
-                addFundsModal.style.display = 'none';
-            }
-            if (e.target === withdrawModal) {
-                withdrawModal.style.display = 'none';
-            }
-        });
-
-        // تبديل طرق السحب
-        function switchPaymentMethod(activeMethod) {
-            // إخفاء جميع النماذج
-            zainCashForm.style.display = 'none';
-            asiaCellForm.style.display = 'none';
-            qiCardForm.style.display = 'none';
-            binanceForm.style.display = 'none';
-            
-            // إزالة النشاط من جميع الطرق
-            zainCashMethod.classList.remove('active');
-            asiaCellMethod.classList.remove('active');
-            qiCardMethod.classList.remove('active');
-            binanceMethod.classList.remove('active');
-            
-            // تفعيل الطريقة المختارة
-            activeMethod.classList.add('active');
-            
-            // إظهار النموذج المناسب
-            if (activeMethod === zainCashMethod) {
-                zainCashForm.style.display = 'block';
-            } else if (activeMethod === asiaCellMethod) {
-                asiaCellForm.style.display = 'block';
-            } else if (activeMethod === qiCardMethod) {
-                qiCardForm.style.display = 'block';
-            } else if (activeMethod === binanceMethod) {
-                binanceForm.style.display = 'block';
-            }
         }
 
-        zainCashMethod.addEventListener('click', () => switchPaymentMethod(zainCashMethod));
-        asiaCellMethod.addEventListener('click', () => switchPaymentMethod(asiaCellMethod));
-        qiCardMethod.addEventListener('click', () => switchPaymentMethod(qiCardMethod));
-        binanceMethod.addEventListener('click', () => switchPaymentMethod(binanceMethod));
+        // تحديث قائمة المستخدمين كل 30 ثانية
+        generateUsersList();
+        setInterval(generateUsersList, 30000);
+
+        // تبديل طرق السحب
+        zainCashMethod.addEventListener('click', () => {
+            zainCashMethod.classList.add('active');
+            asiaCellMethod.classList.remove('active');
+            zainCashForm.style.display = 'block';
+            asiaCellForm.style.display = 'none';
+        });
+
+        asiaCellMethod.addEventListener('click', () => {
+            asiaCellMethod.classList.add('active');
+            zainCashMethod.classList.remove('active');
+            asiaCellForm.style.display = 'block';
+            zainCashForm.style.display = 'none';
+        });
 
         // تأكيد عملية السحب
         confirmWithdraw.addEventListener('click', () => {
+            const withdrawAmountInput = document.getElementById('withdrawAmount');
+            const asiaWithdrawAmountInput = document.getElementById('asiaWithdrawAmount');
+            
             let withdrawAmount = 0;
             let method = '';
-            let currency = '';
             
-            if (zainCashMethod.classList.contains('active')) {
-                withdrawAmount = parseInt(document.getElementById('withdrawAmount').value);
+            if (withdrawAmountInput.value) {
+                withdrawAmount = parseInt(withdrawAmountInput.value);
                 method = 'زين كاش';
-                currency = 'دينار عراقي';
-            } else if (asiaCellMethod.classList.contains('active')) {
-                withdrawAmount = parseInt(document.getElementById('asiaWithdrawAmount').value);
+            } else if (asiaWithdrawAmountInput.value) {
+                withdrawAmount = parseInt(asiaWithdrawAmountInput.value);
                 method = 'آسيا سيل';
-                currency = 'دينار عراقي';
-            } else if (qiCardMethod.classList.contains('active')) {
-                withdrawAmount = parseInt(document.getElementById('qiCardAmount').value);
-                method = 'Qi Card';
-                currency = 'دينار عراقي';
-            } else if (binanceMethod.classList.contains('active')) {
-                withdrawAmount = parseInt(document.getElementById('binanceAmount').value);
-                method = 'Binance';
-                currency = 'دولار أمريكي';
             }
             
             if (withdrawAmount <= 0) {
@@ -1490,7 +1183,7 @@
                 <div class="withdraw-success">
                     <i class="fas fa-check-circle"></i>
                     <h3>تمت عملية السحب بنجاح</h3>
-                    <p>انتظر لبعض الثواني سيتم التحويل مبلغ ${withdrawAmount} ${currency} إلى ${method}</p>
+                    <p>انتظر لبعض الثواني سيتم التحويل إلى ${method}</p>
                 </div>
             `;
             withdrawSuccess.style.display = 'block';
@@ -1498,14 +1191,12 @@
             // إخفاء النموذج
             document.getElementById('zainCashForm').style.display = 'none';
             document.getElementById('asiaCellForm').style.display = 'none';
-            document.getElementById('qiCardForm').style.display = 'none';
-            document.getElementById('binanceForm').style.display = 'none';
             document.querySelector('.payment-methods').style.display = 'none';
             confirmWithdraw.style.display = 'none';
             
             // إضافة المعاملة بعد دقيقة واحدة
             setTimeout(() => {
-                addTransaction(withdrawAmount, method, currency);
+                addTransaction(withdrawAmount, method);
                 withdrawModal.style.display = 'none';
                 
                 // إعادة تعيين النموذج
@@ -1514,7 +1205,7 @@
         });
 
         // إضافة معاملة جديدة إلى القائمة
-        function addTransaction(amount, method, currency) {
+        function addTransaction(amount, method) {
             // إخفاء رسالة لا توجد معاملات
             noTransactions.style.display = 'none';
             
@@ -1531,85 +1222,81 @@
                     <h3>سحب أموال - ${method}</h3>
                     <p>${dateString} - ${timeString}</p>
                 </div>
-                <div class="transaction-amount negative">- ${amount.toLocaleString()} ${currency}</div>
+                <div class="transaction-amount negative">- ${amount.toLocaleString()} دينار</div>
             `;
             
             // إضافة المعاملة في الأعلى
             transactionList.insertBefore(transactionItem, transactionList.firstChild);
             
             // عرض رسالة نجاح السحب
-            showSuccessMessage(`لقد تم السحب مبلغ ${amount.toLocaleString()} ${currency} بنجاح عبر ${method}`);
+            showSuccessMessage(`لقد تم السحب مبلغ ${amount.toLocaleString()} دينار بنجاح عبر ${method}`);
+        }
+
+        // عرض رسالة نجاح
+        function showSuccessMessage(message) {
+            const successAlert = document.createElement('div');
+            successAlert.className = 'alert alert-success';
+            successAlert.style.position = 'fixed';
+            successAlert.style.top = '20px';
+            successAlert.style.left = '50%';
+            successAlert.style.transform = 'translateX(-50%)';
+            successAlert.style.zIndex = '1001';
+            successAlert.style.width = '90%';
+            successAlert.style.maxWidth = '500px';
+            successAlert.style.padding = '15px';
+            successAlert.style.borderRadius = '10px';
+            successAlert.style.backgroundColor = 'rgba(40, 167, 69, 0.9)';
+            successAlert.style.color = 'white';
+            successAlert.style.display = 'flex';
+            successAlert.style.alignItems = 'center';
+            successAlert.style.gap = '10px';
+            successAlert.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <div>${message}</div>
+            `;
+            
+            document.body.appendChild(successAlert);
+            
+            // إزالة الرسالة بعد 5 ثواني
+            setTimeout(() => {
+                successAlert.remove();
+            }, 5000);
         }
 
         // إعادة تعيين نموذج السحب
         function resetWithdrawForm() {
             document.getElementById('zainCashForm').style.display = 'block';
             document.getElementById('asiaCellForm').style.display = 'none';
-            document.getElementById('qiCardForm').style.display = 'none';
-            document.getElementById('binanceForm').style.display = 'none';
             document.querySelector('.payment-methods').style.display = 'flex';
             confirmWithdraw.style.display = 'block';
             withdrawSuccess.style.display = 'none';
             
-            // إعادة تعيين الحقول
             document.getElementById('zainCashNumber').value = '';
             document.getElementById('withdrawAmount').value = '';
             document.getElementById('asiaCellNumber').value = '';
             document.getElementById('asiaWithdrawAmount').value = '';
-            document.getElementById('qiCardNumber').value = '';
-            document.getElementById('qiCardName').value = '';
-            document.getElementById('qiCardAmount').value = '';
-            document.getElementById('binanceId').value = '';
-            document.getElementById('binanceName').value = '';
-            document.getElementById('binanceAmount').value = '';
             
-            // تفعيل الطريقة الافتراضية
-            switchPaymentMethod(zainCashMethod);
+            zainCashMethod.classList.add('active');
+            asiaCellMethod.classList.remove('active');
         }
 
-        // التحقق من تسجيل الدخول عند تحميل الصفحة
+        // تهيئة التطبيق عند التحميل
         window.addEventListener('load', () => {
-            const currentUser = localStorage.getItem('currentUser');
+            initializeData();
+            updateBalance();
+            displayBalance();
+            updateTradingDisplay();
             
-            if (currentUser) {
-                const userKey = `user_${currentUser}`;
-                const userData = updateBalance(userKey);
-                
-                // تحديث واجهة المستخدم
-                userAvatar.textContent = userData.fullName.charAt(0);
-                userFullName.textContent = userData.fullName;
-                userTelegram.textContent = `@${userData.telegramUsername}`;
-                
-                displayBalance(userData);
-                
-                // إظهار التطبيق وإخفاء صفحة تسجيل الدخول
-                loginContainer.style.display = 'none';
-                mainApp.style.display = 'block';
-                
-                // تحديث قائمة المستخدمين
-                generateUsersList();
-            }
-            
-            // تحديث الرصيد كل ساعة للتأكد من الدقة
+            // تحديث الرصيد كل دقيقة للتأكد من الدقة
             setInterval(() => {
-                const currentUser = localStorage.getItem('currentUser');
-                if (currentUser) {
-                    const userKey = `user_${currentUser}`;
-                    const userData = updateBalance(userKey);
-                    displayBalance(userData);
-                }
-            }, 60 * 60 * 1000); // كل ساعة
+                updateBalance();
+                displayBalance();
+            }, 60000);
             
             // تحديث التداول كل ثانية
             setInterval(() => {
-                const currentUser = localStorage.getItem('currentUser');
-                if (currentUser) {
-                    updateTrading(`user_${currentUser}`);
-                }
+                updateTrading();
             }, 1000);
-            
-            // تحديث قائمة المستخدمين كل 30 ثانية
-            setInterval(generateUsersList, 30000);
         });
     </script>
 </body>
